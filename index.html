@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f5f1">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141413">
+<title>電費管理</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f5f1;--card:#fff;--soft:#f2f1ed;--ink:#1e1e1c;--muted:#696964;--line:#e6e4de;--gold:#f6ca37;--accent:#846100;--danger:#b62f32;--good:#237653;--hero:#20201d;--hero-ink:#fff;--shadow:0 3px 18px #36341c08}
+@media(prefers-color-scheme:dark){:root{--bg:#141413;--card:#20201e;--soft:#2a2a27;--ink:#f4f3ef;--muted:#aaa9a2;--line:#373732;--gold:#f6ca37;--accent:#ffda60;--danger:#ff9090;--good:#83d9ae;--hero:#2c2b24;--hero-ink:#fff;--shadow:none}}
+*{box-sizing:border-box}html{min-height:100%;-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:15px;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer;border:0;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}button:disabled{opacity:.5;cursor:not-allowed}button,input,select{-webkit-tap-highlight-color:transparent}button{min-height:44px}.wrap{max-width:670px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(112px + env(safe-area-inset-bottom))}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.brand{display:flex;gap:11px;align-items:center}.mark{background:var(--gold);color:#201d13;border-radius:14px;width:44px;height:44px;display:grid;place-items:center;font-size:27px;font-weight:900}.top h1{font-size:22px;letter-spacing:-.5px;margin:0}.today{font-size:12px;color:var(--muted);margin:2px 0 0}.iconbtn{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:0 13px;white-space:nowrap;font-size:13px;font-weight:650}.hero{background:var(--hero);color:var(--hero-ink);border-radius:24px;padding:24px;margin-bottom:14px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:'⚡';position:absolute;right:7px;top:-35px;font-size:142px;color:#fff;opacity:.035;pointer-events:none}.eyebrow{font-size:13px;color:#d4d2c8;letter-spacing:.04em;font-weight:600}.amount{font-size:clamp(34px,9vw,48px);font-weight:800;letter-spacing:-2px;font-variant-numeric:tabular-nums;margin:5px 0 2px;line-height:1.2;color:var(--gold);overflow-wrap:anywhere}.hero-sub{font-size:13px;color:#d4d2c8}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hero .split{margin-top:20px;border-top:1px solid #ffffff26;padding-top:15px}.hero .split>div+div{border-left:1px solid #ffffff26;padding-left:15px}.hero .mini{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:17px;margin-bottom:13px;box-shadow:var(--shadow)}.stat{padding:15px}.label{font-size:12px;color:var(--muted);font-weight:600}.stat-number{font-weight:800;font-size:30px;line-height:1.25;font-variant-numeric:tabular-nums;letter-spacing:-1px;margin:7px 0 4px}.unit{font-weight:600;font-size:13px;letter-spacing:0}.accent{color:var(--accent)}.dim{color:var(--muted);font-size:12px}.progress{height:8px;background:var(--soft);border-radius:20px;overflow:hidden;margin:12px 0 8px}.progress>div{height:100%;background:var(--gold);border-radius:20px;width:0;transition:width .2s}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:22px 1px 10px}.section-head h2,.card h2{font-size:16px;margin:0;font-weight:750}.pill{display:inline-block;background:var(--soft);border-radius:7px;padding:3px 8px;font-size:11px;color:var(--muted);white-space:nowrap}.meter-head{display:flex;align-items:center;gap:9px;margin-bottom:14px}.volt{color:var(--accent);font-size:14px;font-weight:850;letter-spacing:-.4px;background:var(--soft);border-radius:9px;padding:6px 10px}.meter-head strong{font-size:15px}.formlabel{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:6px}.field{min-width:0}input,select{display:block;width:100%;min-width:0;min-height:47px;border:1px solid var(--line);border-radius:11px;background:var(--soft);color:var(--ink);padding:10px 11px;font-size:16px;font-variant-numeric:tabular-nums;appearance:none}input[type=date],input[type=datetime-local]{appearance:auto}input[readonly]{opacity:.72}input::placeholder{color:var(--muted);opacity:.65}.meter-total{margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}.meter-total strong{font-size:17px;font-variant-numeric:tabular-nums}.primary,.secondary,.danger{border-radius:13px;padding:12px 14px;font-weight:750;min-height:48px}.primary{background:var(--gold);color:#211b08}.secondary{background:var(--soft);border:1px solid var(--line)}.danger{background:var(--soft);color:var(--danger);border:1px solid var(--line)}.full{width:100%}.message{font-size:13px;margin:9px 2px 12px;color:var(--muted);min-height:0}.message:empty{display:none}.message.error{color:var(--danger)}.message.ok{color:var(--good)}.small-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.small-actions button{flex:1;font-size:13px}.date-line{margin-top:11px}.date-line input{max-width:180px}.nav{position:fixed;bottom:0;left:0;right:0;z-index:9;background:var(--card);border-top:1px solid var(--line);padding:7px 14px calc(7px + env(safe-area-inset-bottom));display:flex;justify-content:center}.nav-inner{display:flex;max-width:670px;width:100%;gap:8px}.nav button{flex:1;display:grid;gap:3px;justify-items:center;align-items:center;background:transparent;color:var(--muted);padding:8px 5px;border-radius:12px;font-size:12px;font-weight:650;min-height:56px}.nav button.active{color:var(--accent);background:var(--soft);font-weight:800}.navicon{font-size:21px;line-height:1}.hidden,[hidden]{display:none!important}.page-title{font-size:23px;margin:0 0 13px}.period{margin-bottom:13px}.period select{background:var(--card);font-size:15px;font-weight:700;padding-right:30px;appearance:auto}.history-card{padding:15px}.history-date{font-size:15px;font-weight:750;font-variant-numeric:tabular-nums}.history-time{font-size:12px;color:var(--muted)}.readings{margin:13px 0;padding:11px;background:var(--soft);border-radius:12px}.readings b{font-size:20px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.record-actions{display:flex;gap:7px}.record-actions button{font-size:12px;border:1px solid var(--line);border-radius:9px;background:var(--soft);padding:0 10px;min-height:40px}.record-actions .del{color:var(--danger)}.increment{color:var(--good);font-weight:750}.empty{text-align:center;padding:30px 10px;color:var(--muted)}.empty span{font-size:30px;display:block;margin-bottom:12px}.chart-wrap{height:205px;margin-top:10px;position:relative}canvas{width:100%;height:100%;display:block}.chart-summary{font-size:12px;color:var(--muted);margin-top:8px}.history-header{margin-bottom:12px}.mini-stat{font-size:23px;line-height:1.25;font-weight:800;margin:6px 0 0;font-variant-numeric:tabular-nums}.modal{position:fixed;inset:0;background:#0008;z-index:20;display:grid;place-items:center;padding:16px;overflow:auto}.modal-inner{width:min(100%,460px);max-height:calc(100dvh - 32px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 14px 70px #0004}.modal h2{font-size:20px;margin:0 0 16px}.modal .field{margin-bottom:14px}.modal .split{margin-bottom:10px}.modal .split .field{margin:0}.modal .dim{margin:10px 0 16px}.dialog-actions{display:flex;gap:8px;margin-top:16px}.dialog-actions>*{flex:1}.settings-actions{display:grid;gap:9px}.settings-actions button{text-align:left}.muted-link{color:var(--muted);background:none;font-size:13px;padding:5px 8px}.footnote{font-size:11px;color:var(--muted);margin:14px 2px 0}.nowrap{white-space:nowrap}
+@media(max-width:370px){.wrap{padding-left:12px;padding-right:12px}.card{padding:13px}.hero{padding:19px}.stat-number{font-size:25px}.date-line{align-items:flex-start;flex-direction:column}.date-line input{max-width:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top"><div class="brand"><div class="mark" aria-hidden="true">ϟ</div><div><h1>電費管理</h1><p class="today" id="today"></p></div></div><button class="iconbtn" id="settingsBtn" type="button">⚙ 設定</button></header>
+<section id="overview">
+<div class="hero"><div class="eyebrow">本期累積電費</div><div class="amount" id="total">—</div><div class="hero-sub" id="units">輸入電表度數即可計算</div><div class="split"><div><div class="eyebrow">每日平均電費</div><div class="mini" id="average">—</div></div><div><div class="eyebrow">預估本期電費</div><div class="mini" id="estimate">—</div></div></div></div>
+<div class="split"><div class="card stat"><div class="label">本期已使用</div><div class="stat-number" id="elapsed">—</div><div class="dim" id="startLabel"></div></div><div class="card stat"><div class="label" id="remainingLabel">距離下次繳費</div><div class="stat-number accent" id="remaining">—</div><div class="dim" id="dueLabel"></div></div></div>
+<div class="card"><div class="row"><strong>本期計費進度</strong><span id="percent" class="accent" style="font-weight:750">0%</span></div><div class="progress" role="progressbar" aria-label="計費進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress"></div></div><div class="row dim"><span id="periodStart"></span><span id="periodDue"></span></div><div class="row date-line"><label class="label" for="startDate">起始日期</label><input id="startDate" type="date"></div></div>
+<div class="section-head"><h2>電表度數</h2><span class="pill">每度 NT$6</span></div>
+<div class="card"><div class="meter-head"><span class="volt">110V</span><strong>110V 電表</strong></div><div class="split"><div class="field"><label class="formlabel" for="base0">起始度數</label><input type="number" inputmode="decimal" min="0" step="any" id="base0" placeholder="請輸入"></div><div class="field"><label class="formlabel" for="now0">目前度數</label><input type="number" inputmode="decimal" min="0" step="any" id="now0" placeholder="請輸入"></div></div><div class="row meter-total"><span class="dim" id="use0">已使用 — 度</span><strong id="cost0">—</strong></div></div>
+<div class="card"><div class="meter-head"><span class="volt">220V</span><strong>220V 電表</strong></div><div class="split"><div class="field"><label class="formlabel" for="base1">起始度數</label><input type="number" inputmode="decimal" min="0" step="any" id="base1" placeholder="請輸入"></div><div class="field"><label class="formlabel" for="now1">目前度數</label><input type="number" inputmode="decimal" min="0" step="any" id="now1" placeholder="請輸入"></div></div><div class="row meter-total"><span class="dim" id="use1">已使用 — 度</span><strong id="cost1">—</strong></div></div>
+<p class="message" id="inputMessage" role="status"></p>
+<button class="primary full" id="saveReading" type="button">＋ 儲存本次抄表紀錄</button>
+<div class="small-actions"><button class="secondary" id="useLatest">帶入最近抄表</button><button class="secondary" id="closePeriod">結算並開啟新一期</button></div>
+<p class="footnote">輸入即時計算，按儲存才新增紀錄。結算後，起始日期和起始度數會由上期自動帶入並鎖定。預估以最新抄表時間（未儲存新度數時則以今天）計算，不含其他費用。</p>
+</section>
+<section id="history" hidden>
+<h2 class="page-title">抄表紀錄</h2>
+<div class="period"><label class="formlabel" for="periodSelect">計費週期</label><select id="periodSelect"></select></div>
+<div class="split"><div class="card stat"><div class="label">本期抄表次數</div><div class="mini-stat" id="count">0 次</div></div><div class="card stat"><div class="label">每日平均電費</div><div class="mini-stat" id="historyAverage">—</div></div></div>
+<div class="card"><div class="row"><h2>電費累積趨勢</h2><span class="pill">NT$</span></div><div class="chart-wrap"><canvas id="chart" aria-label="本期累積電費折線圖"></canvas></div><div class="chart-summary" id="chartSummary"></div></div>
+<div class="section-head"><h2>歷史抄表</h2><span class="pill">由新到舊</span></div>
+<div id="records"></div>
+</section>
+</main>
+<nav class="nav" aria-label="頁面導覽"><div class="nav-inner"><button class="active" id="navOverview" aria-current="page"><span class="navicon">⌂</span>電費總覽</button><button id="navHistory"><span class="navicon">◷</span>抄表紀錄</button></div></nav>
+<div class="modal" id="modal" hidden><div class="modal-inner" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle"></h2><div id="modalContent"></div></div></div>
+<input type="file" id="restoreFile" accept=".json,application/json" hidden>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), KEY='personal_electricity_manager_v1', RATE=6;
+const pad=n=>String(n).padStart(2,'0');
+function day(d=new Date()){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function time(d=new Date()){return day(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())}
+function parts(s){return s.split('-').map(Number)}
+function validDay(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const [y,m,d]=parts(s);return y>=1900&&y<=9999&&m>=1&&m<=12&&d>=1&&d<=new Date(y,m,0).getDate()}
+function validTime(s){return typeof s==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(s)&&validDay(s.slice(0,10))&&Number(s.slice(11,13))<24&&Number(s.slice(14,16))<60&&Number(s.slice(17,19))<60}
+function days(a,b){const utc=s=>Date.UTC(...parts(s).map((v,i)=>i===1?v-1:v));return Math.round((utc(b)-utc(a))/86400000)}
+function plus3(s){const [y,m,d]=parts(s);const t=new Date(y,m+2,1);return day(new Date(t.getFullYear(),t.getMonth(),Math.min(d,new Date(t.getFullYear(),t.getMonth()+1,0).getDate())))}
+function formatDate(s){return s.replaceAll('-','/')}
+function fullDate(s){const [y,m,d]=parts(s);return y+'年'+m+'月'+d+'日 星期'+'日一二三四五六'[new Date(y,m-1,d).getDay()]}
+const today=()=>day(), number=s=>typeof s==='number'?s:(typeof s==='string'&&s.trim()!==''?Number(s):NaN);
+const validNum=n=>Number.isFinite(n)&&n>=0&&n<=1e10;
+const round=n=>Math.round(n*1e6)/1e6, fmt=n=>Number.isFinite(n)&&n>=0?n.toLocaleString('zh-TW',{maximumFractionDigits:6}):'—';
+const money=n=>Number.isFinite(n)&&n>=0?'NT$ '+n.toLocaleString('zh-TW',{maximumFractionDigits:2}):'—';
+const uid=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+const getActive=()=>state.periods[state.periods.length-1];
+function makePeriod(start,base=['',''],draft=['',''],linked=false){return {id:uid(),start,base:base.map(String),draft:draft.map(String),linked,closed:null,records:[]}}
+function defaultState(){return {version:1,periods:[makePeriod('2026-11-25')]}}
+let storageError='',state=defaultState(), selectedId='',page='overview';
+function numericPair(a){return Array.isArray(a)&&a.length===2&&a.every(x=>typeof x==='string'&&(x===''||validNum(number(x))))}
+function sorted(p){return [...p.records].sort((a,b)=>a.at.localeCompare(b.at)||a.id.localeCompare(b.id))}
+function sequenceError(p,records=p.records,base=p.base,start=p.start){
+ if(!validDay(start))return '請輸入有效的起始日期。';
+ const b=base.map(number);if(records.length&&!b.every(validNum))return '已有紀錄，起始度數不可留空。';
+ let prev=b, prevDay=start, lastAt='';
+ for(const r of [...records].sort((a,b)=>a.at.localeCompare(b.at)||a.id.localeCompare(b.id))){
+  if(!validTime(r.at)||r.at.slice(0,10)<start||r.at>time())return '抄表時間須在起始日期至現在之間。';
+  if(r.at===lastAt)return '這個時間已經有另一筆紀錄。';
+  if(!r.readings.every(validNum)||r.readings.some((n,i)=>n<prev[i]))return '度數不得低於前一筆，也不得高於後一筆紀錄。';
+  prev=r.readings;prevDay=r.at.slice(0,10);lastAt=r.at;
+ }
+ if(p.closed){
+  if(!validTime(p.closed.at)||p.closed.at.slice(0,10)<prevDay||p.closed.at>time()||p.closed.at<lastAt||!p.closed.readings.every(validNum)||p.closed.readings.some((n,i)=>n<prev[i]))return '紀錄不得超過結算時間或結算度數。';
+ }
+ return '';
+}
+function validateState(s){
+ if(!s||s.version!==1||!Array.isArray(s.periods)||!s.periods.length||s.periods.length>1000)return false;
+ let ids=new Set();
+ for(let i=0;i<s.periods.length;i++){
+  const p=s.periods[i];if(!p||typeof p.id!=='string'||ids.has(p.id)||!validDay(p.start)||p.start>today()||!numericPair(p.base)||!numericPair(p.draft)||typeof p.linked!=='boolean'||!Array.isArray(p.records)||p.records.length>50000)return false;
+  ids.add(p.id);if(i<s.periods.length-1?!p.closed:p.closed!==null)return false;
+  if(p.closed&&(!validTime(p.closed.at)||!Array.isArray(p.closed.readings)||p.closed.readings.length!==2||!p.closed.readings.every(validNum)||!p.base.map(number).every(validNum)))return false;
+  const rids=new Set();
+  for(const r of p.records){if(!r||typeof r.id!=='string'||rids.has(r.id)||!validTime(r.at)||!Array.isArray(r.readings)||r.readings.length!==2||!r.readings.every(validNum))return false;rids.add(r.id)}
+  if(sequenceError(p))return false;
+  if(i>0){const prev=s.periods[i-1];if(!p.linked||p.start!==prev.closed.at.slice(0,10)||p.base.some((b,j)=>number(b)!==prev.closed.readings[j]))return false;}
+ }
+ return true;
+}
+try{const raw=localStorage.getItem(KEY);if(raw){const parsed=JSON.parse(raw);if(validateState(parsed))state=parsed;else storageError='原有資料格式無法讀取，請先匯出舊備份或還原有效備份。'}}catch(e){storageError='無法讀取本機資料，請確認瀏覽器允許儲存。'}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));storageError='';return true}catch(e){storageError='本機儲存失敗，請立即使用設定中的備份功能。';return false}}
+function notice(msg='',kind=''){$('inputMessage').textContent=msg||storageError;$('inputMessage').className='message '+(kind||(storageError?'error':''))}
+function pairUsage(base,readings){const b=base.map(number),r=readings.map(number);return r.map((v,i)=>validNum(v)&&validNum(b[i])&&v>=b[i]?round(v-b[i]):NaN)}
+function totalUsage(base,readings){const u=pairUsage(base,readings);return u.every(Number.isFinite)?round(u[0]+u[1]):NaN}
+function latest(p){return sorted(p).at(-1)}
+function readFields(){return {base:[$('base0').value,$('base1').value],draft:[$('now0').value,$('now1').value]}}
+function syncFields(){const p=getActive();$('startDate').value=p.start;$('startDate').max=today();$('startDate').readOnly=p.linked;for(let i=0;i<2;i++){$('base'+i).value=p.base[i];$('base'+i).readOnly=p.linked;$('now'+i).value=p.draft[i]}}
+function updateDate(){
+ const p=getActive(),t=today(),due=plus3(p.start),elapsed=Math.max(0,days(p.start,t)),remaining=days(t,due),duration=days(p.start,due),pct=Math.min(100,Math.max(0,Math.round(elapsed/duration*100)));
+ $('today').textContent=fullDate(t);$('elapsed').innerHTML=elapsed+' <span class="unit">天</span>';
+ $('remainingLabel').textContent=remaining<0?'已超過繳費日':'距離下次繳費';$('remaining').innerHTML=Math.abs(remaining)+' <span class="unit">天</span>';
+ $('startLabel').textContent='起始 '+formatDate(p.start);$('dueLabel').textContent='繳費 '+formatDate(due);$('periodStart').textContent=formatDate(p.start);$('periodDue').textContent=formatDate(due);
+ $('percent').textContent=pct+'%';$('progress').style.width=pct+'%';$('progress').parentElement.setAttribute('aria-valuenow',pct);$('startDate').max=t;
+}
+function renderOverview(){
+ updateDate();const p=getActive(),{base,draft}=readFields(),u=pairUsage(base,draft),sum=totalUsage(base,draft);
+ for(let i=0;i<2;i++){$('use'+i).textContent='已使用 '+fmt(u[i])+' 度';$('cost'+i).textContent=money(u[i]*RATE)}
+ $('total').textContent=money(sum*RATE);$('units').textContent=Number.isFinite(sum)?'累積用電 '+fmt(sum)+' 度・每度 NT$6':'輸入兩組起始及目前度數即可計算';
+ const last=latest(p),same=last&&draft.every((v,i)=>number(v)===last.readings[i]),readingDay=same?last.at.slice(0,10):today(),used=days(p.start,readingDay),length=days(p.start,plus3(p.start));
+ $('average').textContent=used>0?money(sum*RATE/used):'—';
+ $('estimate').textContent=used>0?money(Math.max(sum*RATE,sum*RATE/used*length)):'—';
+}
+function fieldError(base,draft,p,requireAll=false){
+ if(base.some(v=>v!==''&&!validNum(number(v)))||draft.some(v=>v!==''&&!validNum(number(v))))return '度數必須是 0 至 100 億之間的有效數字。';
+ const err=sequenceError(p,p.records,base);if(err)return err;
+ if(requireAll&&(!base.map(number).every(validNum)||!draft.map(number).every(validNum)))return '請完整輸入兩組電表的起始及目前度數。';
+ if(draft.some((v,i)=>v!==''&&base[i]!==''&&number(v)<number(base[i])))return '目前度數不可小於起始度數。';
+ const last=latest(p);if(last&&draft.some((v,i)=>v!==''&&number(v)<last.readings[i]))return '目前度數不可小於最近一次抄表。若先前有誤，請到抄表紀錄修改。';
+ return '';
+}
+function onInput(){
+ const p=getActive(),{base,draft}=readFields(),msg=fieldError(base,draft,p);
+ if(!sequenceError(p,p.records,base)&&numericPair(base)&&!p.linked)p.base=base;
+ if(numericPair(draft))p.draft=draft;
+ persist();renderOverview();notice(msg,msg?'error':'');
+}
+for(const id of ['base0','base1','now0','now1'])$(id).addEventListener('input',onInput);
+$('startDate').addEventListener('change',()=>{const p=getActive(),s=$('startDate').value;const err=p.linked?'已由上期結算帶入起始日期。':!validDay(s)||s>today()?'起始日期不能晚於今天。':sequenceError(p,p.records,p.base,s);if(err){$('startDate').value=p.start;notice(err,'error');return}p.start=s;persist();renderOverview();notice()});
+$('saveReading').onclick=()=>{const p=getActive(),{base,draft}=readFields(),err=fieldError(base,draft,p,true);if(err){notice(err,'error');return}const r={id:uid(),at:time(),readings:draft.map(number)},last=latest(p);if(last&&last.at===r.at){notice('這一秒已儲存紀錄，請稍後再試。','error');return}const seq=sequenceError(p,[...p.records,r],base);if(seq){notice(seq,'error');return}p.base=base;p.draft=draft;p.records.push(r);const ok=persist();renderOverview();notice(ok?'已儲存 '+formatDate(r.at.slice(0,10))+' '+r.at.slice(11,16)+' 的抄表紀錄。':storageError,ok?'ok':'error')};
+$('useLatest').onclick=()=>{const p=getActive(),last=latest(p);if(!last){notice('目前尚無抄表紀錄。');return}p.draft=last.readings.map(String);persist();syncFields();renderOverview();notice('已帶入最近一次抄表度數。','ok')};
+function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showModal(title,content){$('modalTitle').textContent=title;$('modalContent').innerHTML=content;$('modal').hidden=false;document.body.style.overflow='hidden';const first=$('modalContent').querySelector('input,button');if(first)first.focus()}
+function hideModal(){$('modal').hidden=true;document.body.style.overflow=''}
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))hideModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)hideModal()});
+function modalError(s){const e=$('modalError');if(e)e.textContent=s}
+$('closePeriod').onclick=()=>{
+ const p=getActive(),{base,draft}=readFields(),err=fieldError(base,draft,p,true);if(err){notice(err,'error');return}
+ showModal('結算本期電費','<p class="dim">將目前度數設為結算度數，並保留本期紀錄。新一期從結算日開始，每三個月繳費一次。</p><div class="row"><span>結算日</span><strong>'+formatDate(today())+'</strong></div><div class="row"><span>110V / 220V</span><strong>'+fmt(number(draft[0]))+' / '+fmt(number(draft[1]))+'</strong></div><div class="row" style="margin-top:10px"><span>本期總電費</span><strong class="accent">'+money(totalUsage(base,draft)*RATE)+'</strong></div><p class="message error" id="modalError"></p><div class="dialog-actions"><button class="secondary" id="cancelModal">取消</button><button class="primary" id="confirmClose">確認結算</button></div>');
+ $('cancelModal').onclick=hideModal;$('confirmClose').onclick=()=>{const at=time();if(latest(p)?.at>at){modalError('結算時間不可早於最近抄表。');return}p.base=base;p.draft=draft;p.closed={at,readings:draft.map(number)};const np=makePeriod(at.slice(0,10),draft,draft,true);state.periods.push(np);selectedId=np.id;const ok=persist();hideModal();syncFields();renderOverview();notice(ok?'已完成結算並開啟新一期。':storageError,ok?'ok':'error')}
+};
+function historyData(p){const list=sorted(p);if(p.closed){const r={id:'settlement',at:p.closed.at,readings:p.closed.readings,settled:true};const last=list.at(-1);if(last&&last.at===r.at&&last.readings.every((v,i)=>v===r.readings[i]))list[list.length-1]={...last,settled:true};else list.push(r)}return list}
+function renderHistory(){
+ const current=getActive();let p=state.periods.find(x=>x.id===selectedId)||current;selectedId=p.id;
+ $('periodSelect').replaceChildren(...state.periods.slice().reverse().map(period=>{const o=document.createElement('option');o.value=period.id;o.textContent=formatDate(period.start)+' ～ '+formatDate(period.closed?period.closed.at.slice(0,10):plus3(period.start))+(period.closed?'（已結算）':'（本期）');return o}));$('periodSelect').value=p.id;
+ const list=historyData(p),last=list.at(-1),d=last?days(p.start,last.at.slice(0,10)):0,lastTotal=last?totalUsage(p.base,last.readings):NaN;
+ $('count').textContent=list.length+' 次';$('historyAverage').textContent=d>0?money(lastTotal*RATE/d):'—';
+ $('chartSummary').textContent=last?'截至 '+formatDate(last.at.slice(0,10))+'，累積 '+fmt(lastTotal)+' 度／'+money(lastTotal*RATE):'儲存抄表紀錄後顯示趨勢。';
+ const out=$('records');out.replaceChildren();if(!list.length){out.innerHTML='<div class="card empty"><span>◷</span>尚無抄表紀錄<br><small>請到電費總覽輸入度數並儲存。</small></div>'}else{
+ for(let i=list.length-1;i>=0;i--){const r=list[i],prev=i?list[i-1]:null,b=prev?prev.readings:p.base,delta=totalUsage(b,r.readings),cum=totalUsage(p.base,r.readings),interval=days(prev?prev.at.slice(0,10):p.start,r.at.slice(0,10));
+ const card=document.createElement('article');card.className='card history-card';
+ card.innerHTML='<div class="row history-header"><div><div class="history-date">'+fullDate(r.at.slice(0,10))+'</div><div class="history-time">'+r.at.slice(11,19)+(r.settled?' ・ 結算度數':'')+'</div></div>'+(r.settled?'<span class="pill">已結算</span>':'<div class="record-actions"><button class="edit">修改</button><button class="del">刪除</button></div>')+'</div><div class="split readings"><div><div class="label">110V 度數</div><b>'+fmt(r.readings[0])+'</b></div><div><div class="label">220V 度數</div><b>'+fmt(r.readings[1])+'</b></div></div><div class="row"><span class="dim">'+(prev?'距上次':'距起始日')+' '+interval+' 天 · 增加 '+fmt(delta)+' 度</span><span class="increment">+'+money(delta*RATE)+'</span></div><div class="row" style="margin-top:7px"><span class="dim">本期累積電費</span><strong>'+money(cum*RATE)+'</strong></div>';
+ if(!r.settled){card.querySelector('.edit').onclick=()=>editReading(p,r);card.querySelector('.del').onclick=()=>deleteReading(p,r)}
+ out.append(card)}
+ }
+ drawChart(p,list);
+}
+function drawChart(p,list){
+ const canvas=$('chart'),w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;const dpr=Math.min(devicePixelRatio||1,2);canvas.width=w*dpr;canvas.height=h*dpr;const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);const css=getComputedStyle(document.documentElement),muted=css.getPropertyValue('--muted').trim(),line=css.getPropertyValue('--line').trim(),accent=css.getPropertyValue('--accent').trim(),gold=css.getPropertyValue('--gold').trim();
+ const points=[{date:p.start,cost:0},...list.map(r=>({date:r.at.slice(0,10),cost:totalUsage(p.base,r.readings)*RATE}))],max=Math.max(6,...points.map(x=>Number.isFinite(x.cost)?x.cost:0)),peak=Math.ceil(max/4/10)*40;
+ const left=54,right=w-10,top=14,bottom=h-30,range=Math.max(1,days(p.start,points.at(-1).date));
+ ctx.font='11px -apple-system, sans-serif';ctx.textBaseline='middle';ctx.lineWidth=1;
+ for(let i=0;i<=4;i++){const y=bottom-(bottom-top)*i/4;ctx.strokeStyle=line;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();ctx.fillStyle=muted;ctx.textAlign='right';const val=peak*i/4;ctx.fillText(val>=100000?Math.round(val/1000)+'k':val.toLocaleString('zh-TW'),left-7,y)}
+ const x=q=>left+(right-left)*days(p.start,q.date)/range,y=q=>bottom-(bottom-top)*q.cost/peak;
+ if(list.length){ctx.strokeStyle=gold;ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.beginPath();points.forEach((q,i)=>i?ctx.lineTo(x(q),y(q)):ctx.moveTo(x(q),y(q)));ctx.stroke();ctx.fillStyle=accent;points.forEach(q=>{ctx.beginPath();ctx.arc(x(q),y(q),3,0,Math.PI*2);ctx.fill()})}
+ ctx.fillStyle=muted;ctx.textAlign='left';ctx.fillText(formatDate(p.start).slice(5),left,h-11);if(list.length&&points.at(-1).date!==p.start){ctx.textAlign='right';ctx.fillText(formatDate(points.at(-1).date).slice(5),right,h-11)}
+}
+function editReading(p,r){
+ showModal('修改抄表紀錄','<div class="field"><label class="formlabel" for="editAt">抄表日期與時間</label><input type="datetime-local" id="editAt" step="1" value="'+escapeText(r.at)+'"></div><div class="split"><div class="field"><label class="formlabel" for="edit0">110V 度數</label><input id="edit0" type="number" inputmode="decimal" min="0" step="any" value="'+r.readings[0]+'"></div><div class="field"><label class="formlabel" for="edit1">220V 度數</label><input id="edit1" type="number" inputmode="decimal" min="0" step="any" value="'+r.readings[1]+'"></div></div><p class="message error" id="modalError"></p><div class="dialog-actions"><button class="secondary" id="cancelModal">取消</button><button class="primary" id="commitEdit">儲存修改</button></div>');
+ $('editAt').min=p.start+'T00:00:00';$('editAt').max=p.closed?p.closed.at:time();$('cancelModal').onclick=hideModal;$('commitEdit').onclick=()=>{let at=$('editAt').value;if(at.length===16)at+=':00';const readings=[$('edit0').value,$('edit1').value].map(number);if(!readings.every(validNum)){modalError('請輸入有效度數。');return}const oldLast=latest(p),newRecords=p.records.map(x=>x.id===r.id?{id:r.id,at,readings}:x),err=sequenceError(p,newRecords);if(err){modalError(err);return}p.records=newRecords;refreshDraft(p,oldLast);const ok=persist();hideModal();renderHistory();syncFields();renderOverview();notice(ok?'已修改抄表紀錄。':storageError,ok?'ok':'error')}
+}
+function refreshDraft(p,oldLast){if(p===getActive()&&oldLast&&p.draft.every((v,i)=>number(v)===oldLast.readings[i]))p.draft=latest(p)?.readings.map(String)||p.base.slice()}
+function deleteReading(p,r){showModal('刪除本次抄表？','<p class="dim">'+fullDate(r.at.slice(0,10))+' '+r.at.slice(11,19)+' 的紀錄將被刪除，其他紀錄的用電差額會重新計算。</p><div class="dialog-actions"><button class="secondary" id="cancelModal">取消</button><button class="danger" id="confirmDelete">確認刪除</button></div>');$('cancelModal').onclick=hideModal;$('confirmDelete').onclick=()=>{const old=latest(p);p.records=p.records.filter(x=>x.id!==r.id);refreshDraft(p,old);const ok=persist();hideModal();renderHistory();syncFields();renderOverview();notice(ok?'已刪除抄表紀錄。':storageError,ok?'ok':'error')}}
+$('periodSelect').onchange=()=>{selectedId=$('periodSelect').value;renderHistory()};
+function go(next){page=next;for(const id of ['overview','history'])$(id).hidden=id!==next;for(const [id,which] of [['navOverview','overview'],['navHistory','history']]){$(id).classList.toggle('active',which===next);if(which===next)$(id).setAttribute('aria-current','page');else $(id).removeAttribute('aria-current')}if(next==='history'){selectedId=getActive().id;renderHistory()}else renderOverview();window.scrollTo(0,0)}
+$('navOverview').onclick=()=>go('overview');$('navHistory').onclick=()=>go('history');
+function backup(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='電費管理備份_'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('settingsBtn').onclick=()=>{showModal('設定與備份','<div class="settings-actions"><button class="secondary" id="backupBtn">匯出備份檔案 (.json)</button><button class="secondary" id="importBtn">從備份檔案還原</button></div><p class="dim">資料儲存在目前瀏覽器。更換裝置、網址或清除瀏覽器資料前，請先匯出備份。已結算期的起始及結算度數為固定邊界；一般抄表紀錄仍可編輯。</p><p class="message error">'+escapeText(storageError)+'</p><button class="primary full" id="cancelModal">完成</button>');$('backupBtn').onclick=backup;$('importBtn').onclick=()=>{$('restoreFile').value='';$('restoreFile').click()};$('cancelModal').onclick=hideModal};
+$('restoreFile').onchange=async()=>{const f=$('restoreFile').files[0];if(!f)return;let data;try{if(f.size>20000000)throw Error();data=JSON.parse(await f.text());if(!validateState(data))throw Error()}catch{showModal('無法還原','<p class="dim">備份檔案格式錯誤或紀錄不符合日期、度數規則。</p><button class="primary full" id="cancelModal">關閉</button>');$('cancelModal').onclick=hideModal;return}showModal('還原備份？','<p class="dim">備份含 '+data.periods.length+' 期資料。還原將取代目前所有資料，建議先備份。</p><div class="dialog-actions"><button class="secondary" id="cancelModal">取消</button><button class="primary" id="confirmRestore">確認還原</button></div>');$('cancelModal').onclick=hideModal;$('confirmRestore').onclick=()=>{state=data;const ok=persist();selectedId=getActive().id;hideModal();syncFields();go('overview');notice(ok?'備份已還原。':storageError,ok?'ok':'error')}};
+window.addEventListener('resize',()=>{if(page==='history')renderHistory()});const theme=matchMedia('(prefers-color-scheme:dark)');if(theme.addEventListener)theme.addEventListener('change',()=>{if(page==='history')renderHistory()});else if(theme.addListener)theme.addListener(()=>{if(page==='history')renderHistory()});
+syncFields();renderOverview();notice();setInterval(()=>{renderOverview()},30000);
+</script>
+</body>
+</html>
